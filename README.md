@@ -5,7 +5,40 @@ How should a delivery platform explain a price that can change after courier ass
 
 I worked with engineering on user stories, product requirements, checkout and payment flows, and invoice design. This portfolio reconstructs selected decisions using fictional data. The demo combines two workflows for illustration. It does not process payments or issue real invoices.
 
-## Try the interactive prototype
+## Start here · Admin billing prototype V2.7
+
+[**Download the main prototype**](https://github.com/harshitkumar5681-boop/Rapidmate_work_portfolio/raw/refs/heads/main/Rapidmate_Admin_Prototype_V2_7.html) · [View HTML source](Rapidmate_Admin_Prototype_V2_7.html)
+
+Open the downloaded HTML file in a browser. The demo uses fictional records and simulates billing actions locally.
+
+1. Select **Create Billing Run** and keep Maison Express and the default weekly period.
+2. Choose **Review invoice drafts**. Seven services produce four invoice drafts because the system groups charges by supplier, service type and tax treatment.
+3. Use **Preview** to trace an invoice back to the underlying services. Confirm the validation checkbox, then select **Confirm & Issue**.
+4. Inspect the statement. It brings separate invoices together for the customer. Repeat the same billing run to check that issued services stay out of the next batch.
+
+## Stripe workflows · Why the business rules matter
+
+[**Payment flowchart · Pay Now and Pay Later**](workflows/Payment-Flowchart.pdf) · [**Delivery partner onboarding and payouts**](workflows/DP-Flowcharts.pdf)
+
+The design separates three questions. Can the booking proceed? Has the customer paid? Has the courier received the money? A completed delivery can still have an unpaid invoice or a failed bank payout.
+
+| Decision | Business rule | Why it matters |
+| --- | --- | --- |
+| Pay Now · page 1 | Confirm the order after payment succeeds. A failed attempt returns to payment recovery. | A declined payment should not trigger dispatch. |
+| Pay Later · page 2 | Allow an eligible enterprise to book with payment pending. Invoice after completion. | An agreed credit period should not block delivery. |
+| Courier verification | Activate the courier after approval. Route missing documents back for correction. | The courier needs a clear path to become eligible for work. |
+| Transfer and payout | Track the connected account balance separately from bank credit. | A transfer to the courier balance can succeed while a bank payout fails. |
+| Failed payout | Identify the cause, correct the details or escalate for review, then retry the payout. | Retrying a bank payout should never generate a second earnings credit. |
+
+### How the design evolved
+
+The original Pay Later diagram waits for the customer to pay before transferring courier earnings. It leaves overdue invoices open for discussion. That creates a problem if a customer pays late. Should the courier have to wait?
+
+The later design schedules eligible courier payouts weekly, independently of enterprise collections. If a customer pays only part of an invoice, the remaining balance stays open while the courier follows the weekly schedule. This protects payout predictability and requires the platform to fund the gap and track overdue balances.
+
+The PDFs preserve the original design. The splits, payment terms and payout intervals are illustrative and vary across iterations. These prototypes do not connect to a live Stripe account.
+
+## Secondary demo · Checkout and partial payments
 
 [Open index.html](index.html), choose **Download raw file**, then open the downloaded file in a browser. No installation or account is required.
 
