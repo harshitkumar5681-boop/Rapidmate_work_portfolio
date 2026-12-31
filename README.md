@@ -5,7 +5,29 @@ How should a delivery platform explain a price that can change after courier ass
 
 I worked with engineering on user stories, product requirements, checkout and payment flows, and invoice design. This portfolio reconstructs selected decisions using fictional data. The demo combines two workflows for illustration. It does not process payments or issue real invoices.
 
-## Start here · Admin billing prototype V2.7
+## Product requirements and acceptance criteria
+
+I used these documents to turn operational questions into rules that engineers and testers could verify. Each link downloads the original Word document.
+
+### [Stripe payments · User stories and acceptance criteria](https://github.com/harshitkumar5681-boop/Rapidmate_work_portfolio/raw/refs/heads/main/requirements/Stripe-User-Stories-and-Acceptance-Criteria.docx)
+
+**What if Stripe sends the same payment confirmation twice?** AC-1.5 uses the event ID to recognise a retry and process the payment once. AC-3.13 covers a different case where the enterprise makes a partial payment and the outstanding balance must remain visible.
+
+This version ties courier settlement to invoice payment. [How the design evolved](#how-the-design-evolved) explains the later move to weekly payouts.
+
+### [Multi-drop tracking · Product requirements document](https://github.com/harshitkumar5681-boop/Rapidmate_work_portfolio/raw/refs/heads/main/requirements/Multi-Drop-Tracking-PRD.docx)
+
+**What should the third recipient see while the courier is at the first stop?** Each recipient gets an individual tracking link when the courier is assigned. Waiting recipients can check their estimated arrival time without seeing the courier’s live location or another customer’s details. The live map becomes available when their delivery leg is active.
+
+### [Order assignment · Competitor analysis and product requirements](https://github.com/harshitkumar5681-boop/Rapidmate_work_portfolio/raw/refs/heads/main/requirements/Order-Assignment-and-Competitor-Analysis.docx)
+
+**Who gets the order when two couriers are equally close?** I reviewed public material from Uber, Zomato and Rapido, then proposed a tie-break rule for Rapidmate based on recent workload and time since the last assignment. If two couriers accept simultaneously, the server must award the order to only one. The document distinguishes published competitor practices from my proposed rules.
+
+## Team coordination
+
+I used Notion and Microsoft Planner to coordinate the team’s work and track tasks alongside my product requirements and prototype work.
+
+## Interactive demo · Admin billing prototype V2.7
 
 [**Download the main prototype**](https://github.com/harshitkumar5681-boop/Rapidmate_work_portfolio/raw/refs/heads/main/Rapidmate_Admin_Prototype_V2_7.html) · [View HTML source](Rapidmate_Admin_Prototype_V2_7.html)
 
