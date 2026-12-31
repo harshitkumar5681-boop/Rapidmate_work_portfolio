@@ -1,2 +1,61 @@
-# Rapidmate_work_portfolio
-Product and Businees operations work done in Rapidmate
+# Rapidmate | Product and business operations
+**Harshit Kumar · Product & Growth Intern · MBA, IIT (ISM) Dhanbad**
+
+How should a delivery platform explain a price that can change after courier assignment? And how can an operations team tell what a customer still owes?
+
+I worked with engineering on user stories, product requirements, checkout and payment flows, and invoice design. This portfolio reconstructs selected decisions using fictional data. The demo combines two workflows for illustration. It does not process payments or issue real invoices.
+
+## Try the interactive prototype
+
+[Open index.html](index.html), choose **Download raw file**, then open the downloaded file in a browser. No installation or account is required.
+
+1. Start with an unassigned courier. The order shows €10 before tax and the invoice button stays disabled.
+2. Choose **Assigned · VAT applies** and issue the sample €12 invoice.
+3. Record €5. The balance drops to €7. Try entering €8, then pay €7 to settle it.
+4. Reset and choose the exempt courier to see why the same order now totals €10.40.
+
+All figures and tax assumptions are illustrative. Changes stay in the browser until reset or refresh.
+
+## 01 · Checkout transparency
+
+**Problem.** A buyer can mistake a pre-tax estimate for the final charge. Showing a single total too early makes a later adjustment difficult to explain.
+
+**Decision.** Separate the delivery and service amounts, label pending tax explicitly, and show the final amount once the missing information is known. In the demo, issuing the invoice locks that amount.
+
+**How I would evaluate it.** Compare checkout completion and price-related support contacts per 1,000 orders before and after the change. Segment by whether the courier was known at checkout.
+
+## 02 · Enterprise billing and reconciliation
+
+**Problem.** A completed delivery, an issued invoice and a received payment are three different events. Treating any one as proof of the others can obscure outstanding balances.
+
+**Design.** Keep delivery records traceable to invoice lines. For consolidated billing, let the reviewer inspect the underlying orders. Record each payment against the invoice and calculate the balance in cents.
+
+| Event | Expected behaviour |
+| --- | --- |
+| Invoice issued | Full amount remains outstanding |
+| Partial payment | Preserve the payment history and show the balance |
+| Amount exceeds balance | Reject the entry without changing the ledger |
+| Final payment | Mark paid and disable further entries |
+
+**How I would evaluate it.** Track reconciliation time and the share of invoices requiring manual correction.
+
+## 03 · Payment recovery
+
+I mapped success and failure scenarios for a Stripe payment integration. A key design question was what the customer should see when confirmation is delayed.
+
+| Scenario | Proposed customer experience | Verification |
+| --- | --- | --- |
+| Payment confirmed | Show a receipt | Match the payment to one order |
+| Payment declined | Offer another attempt | Keep the order unpaid |
+| Confirmation delayed | Show a pending state | Check the previous attempt before retrying |
+| Duplicate confirmation | Keep the existing receipt | Verify only one payment was recorded |
+
+## 04 · Fleet pricing
+
+A useful boundary test for a distance-based quote is to compare the price just below, exactly at and just above the included distance. A small increase in distance should never make the trip cheaper under a non-decreasing tariff.
+
+For a fictional €6 base covering 2 km and €1 per additional kilometre, the quotes at 1.99, 2.00 and 2.01 km are €6.00, €6.00 and €6.01. I would repeat this check for each vehicle type and customer rate card.
+
+---
+
+These are portfolio examples. Evaluation metrics are proposed measures, not reported business results. Original company documents and customer records are excluded.
