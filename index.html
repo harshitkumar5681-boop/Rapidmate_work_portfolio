@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapidmate · Checkout and billing study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:#131314;font:16px/1.5 Arial,sans-serif}
+main{max-width:960px;margin:auto;padding:5vw 20px}header,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccc;padding-bottom:18px}strong{background:#ffc72b;padding:6px 12px;border-radius:9px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin-bottom:12px}
+article{background:white;padding:26px;border:1px solid #deddd9;border-radius:20px;flex:1 1 320px;align-self:stretch}
+section{margin:28px 0;align-items:stretch}h2{margin:0 0 20px}small{color:#555}label{display:block;font-weight:bold}
+button,select,input{font:inherit;border-radius:9px;padding:11px;border:1px solid #bbb;background:white;color:inherit;max-width:100%}
+button,select{cursor:pointer}button{background:#ffc72b;border:0;font-weight:bold}button:disabled{opacity:.55;cursor:default}
+select,input{width:100%;margin:6px 0 14px}p{margin:12px 0}p b{float:right}aside{border-radius:12px;padding:15px;background:#ffeebf;margin:18px 0;font-size:19px;font-weight:bold}
+#status{background:#ffb2cd;padding:4px 9px;border-radius:8px}#reset{background:transparent;text-decoration:underline}
+</style>
+<main><header><strong>Rapidmate</strong><small>PRODUCT STUDY &nbsp; / &nbsp; HARSHIT KUMAR</small></header>
+<h1>From checkout to settlement</h1>
+Fictional delivery · Order 1042 · No live transactions
+<section><article><h2>01 &nbsp; Order summary</h2>
+<label for="tax">Courier tax status</label><select id="tax"><option value="">Awaiting assignment</option><option value="0">Assigned · VAT exempt</option><option value="160">Assigned · VAT applies</option></select>
+<p>Delivery <b>€8.00</b></p><p>Platform service <b>€2.00</b></p><p>VAT <b id="vat"></b></p>
+<aside id="total" aria-live="polite"></aside>
+<small>Illustrative 20% VAT on the platform fee and any taxable delivery charge. Assign a courier to confirm the total.</small>
+<p><button id="issue">Issue demo invoice</button></p></article>
+<article><h2>02 &nbsp; Invoice ledger</h2><span id="status"></span>
+<aside id="balance" aria-live="polite"></aside>
+<form><label for="amount">Payment in euros</label><input id="amount" type="number" min=".01" step=".01" required placeholder="Try 5.00">
+<button id="pay">Record payment</button></form><ol id="history"></ol>
+<small>Record a partial payment, then settle the remaining balance.</small></article></section>
+<header><small>Sample data only · Changes clear on refresh</small><button id="reset">Reset demo</button></header></main>
+<script>
+const el=id=>document.getElementById(id),tax=el('tax'),amount=el('amount'),eur=c=>'€'+(c/100).toFixed(2);
+let issued=false,paid=0,due=0;
+function render(){
+ const ready=tax.value!=='',vat=40+Number(tax.value),total=1000+vat;
+ due=total-paid;
+ tax.disabled=issued;
+ el('vat').textContent=ready?eur(vat):'Pending';
+ el('total').textContent=ready?'Total '+eur(total):'€10.00 + applicable VAT';
+ el('issue').disabled=issued||!ready;
+ el('issue').textContent=issued?'Invoice issued':'Issue demo invoice';
+ el('status').textContent=!issued?'Draft':!due?'Paid':paid?'Partially paid':'Unpaid';
+ el('balance').textContent=issued?'Balance '+eur(due):'Awaiting invoice';
+ amount.max=(due/100).toFixed(2);
+ amount.disabled=el('pay').disabled=!issued||!due;
+}
+tax.onchange=render;
+el('issue').onclick=()=>{issued=true;render()};
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const cents=Math.round(amount.valueAsNumber*100);
+ if(!issued||!Number.isSafeInteger(cents)||cents<=0||cents>due)return;
+ paid+=cents;
+ const row=document.createElement('li');row.textContent=eur(cents)+' received';
+ el('history').append(row);amount.value='';render();
+};
+el('reset').onclick=()=>{issued=false;paid=0;tax.value='';amount.value='';el('history').replaceChildren();render()};
+render();
+</script></html>
